@@ -1,0 +1,1 @@
+  -L"C:/Users/DELLG3~1/DOCUME~1/CG/TRABAL~1/SPACE-~1/DEPEND~1/glfw/LIB-MI~1"  -L"C:/Users/DELLG3~1/DOCUME~1/CG/TRABAL~1/SPACE-~1/DEPEND~1/glew/lib/Release/x64"  -lglfw3 -lglew32 -lopengl32 -lkernel32 -luser32 -lgdi32 -lwinspool -lshell32 -lole32 -loleaut32 -luuid -lcomdlg32 -ladvapi32 

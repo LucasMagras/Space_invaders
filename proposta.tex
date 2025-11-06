@@ -1,0 +1,70 @@
+\documentclass{article}
+\usepackage[utf8]{inputenc}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{listings}
+\usepackage{xcolor}
+
+\geometry{margin=1in}
+
+\title{Proposta do Projeto: Space Invaders}
+\author{Seu Nome}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\section{Introdução}
+Este projeto consiste no desenvolvimento de uma versão do clássico jogo Space Invaders, implementado em C++ utilizando OpenGL para renderização gráfica. O jogo visa recriar a experiência original com mecânicas aprimoradas, como movimento multidirecional do jogador, sistema de vidas para invasores e jogador, e estados de jogo com reinício.
+
+\section{Objetivos}
+\begin{itemize}
+    \item Desenvolver um jogo funcional e divertido que capture a essência do Space Invaders original.
+    \item Implementar mecânicas de jogo avançadas, como colisões precisas, movimento fluido e estados de vitória/derrota.
+    \item Demonstrar o uso de bibliotecas gráficas em C++ para criação de jogos 2D.
+\end{itemize}
+
+\section{Principais Elementos e Funcionalidades}
+\begin{itemize}
+    \item \textbf{Jogador}: Nave controlada pelo usuário, posicionada na parte inferior da tela. Movimento em todas as direções (WASD ou setas), com limite de tela. Possui 3 vidas, exibidas visualmente no canto superior esquerdo.
+    \item \textbf{Invasores}: Formação de 18 invasores (3 linhas x 6 colunas), cada um com 3 vidas. Movem-se lateralmente e descem gradualmente. Atiram balas aleatoriamente a cada segundo.
+    \item \textbf{Balas}: Projéteis maiores (20x30 pixels) para jogador (tiro para cima) e invasores (tiro para baixo). Velocidade diferenciada e remoção automática ao sair da tela.
+    \item \textbf{Colisões}: Sistema AABB para detecção de colisões entre balas e objetos. Balas do jogador reduzem vidas dos invasores; balas dos invasores reduzem vidas do jogador.
+    \item \textbf{Estados de Jogo}:
+    \begin{itemize}
+        \item \textbf{Jogando}: Fundo azul escuro, elementos ativos.
+        \item \textbf{Vitória}: Fundo verde, exibe sprite da nave no centro.
+        \item \textbf{Game Over}: Fundo vermelho, exibe sprite do invasor no centro.
+    \end{itemize}
+    \item \textbf{Reinício}: Pressione 'R' para reiniciar o jogo completamente quando em estado de vitória ou derrota.
+    \item \textbf{Visual}: Sprites para fundo, jogador, invasores e balas. Renderização com OpenGL, shaders para sprites.
+\end{itemize}
+
+\section{Tecnologias Utilizadas}
+\begin{itemize}
+    \item \textbf{Linguagem}: C++17
+    \item \textbf{Bibliotecas}:
+    \begin{itemize}
+        \item OpenGL (renderização gráfica)
+        \item GLFW (gerenciamento de janelas e entrada)
+        \item GLEW (carregamento de extensões OpenGL)
+        \item GLM (matemática vetorial e matricial)
+        \item stb\_image (carregamento de texturas)
+    \end{itemize}
+    \item \textbf{Ferramentas}: CMake para build, MinGW para compilação.
+\end{itemize}
+
+\section{Estrutura do Projeto}
+\begin{itemize}
+    \item \texttt{src/}: Código-fonte (main.cpp, Shader.cpp, SpriteRenderer.cpp, Texture.cpp)
+    \item \texttt{include/}: Cabeçalhos (GameObject.h)
+    \item \texttt{shaders/}: Shaders GLSL (sprite.vs, sprite.fs)
+    \item \texttt{assets/}: Texturas (background.png, player.png, invader.png, bullet.png)
+    \item \texttt{bin/}: Executável compilado
+\end{itemize}
+
+\section{Conclusão}
+Este projeto oferece uma implementação completa e jogável do Space Invaders, com foco em mecânicas sólidas e visual atrativo. Serve como base para estudos em desenvolvimento de jogos 2D com OpenGL e pode ser expandido com recursos adicionais, como sons, efeitos visuais ou níveis múltiplos.
+
+\end{document}

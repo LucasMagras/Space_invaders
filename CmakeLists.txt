@@ -1,0 +1,52 @@
+cmake_minimum_required(VERSION 3.12)
+project(SpaceInvaders)
+
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_RUNTIME_OUTPUT_DIRECTORY ${CMAKE_SOURCE_DIR}/bin)
+
+file(GLOB_RECURSE SRC_FILES src/*.cpp)
+
+add_executable(SpaceInvaders ${SRC_FILES})
+
+target_include_directories(SpaceInvaders PRIVATE
+    include 
+    dependencias/glm
+    dependencias/stb
+    dependencias/glfw/include
+    dependencias/glew/include
+)
+
+target_link_directories(SpaceInvaders PRIVATE
+    dependencias/glfw/lib-mingw-w64
+    dependencias/glew/lib/Release/x64
+)
+
+target_link_libraries(SpaceInvaders PRIVATE
+    glfw3.lib
+    glew32.lib
+    opengl32.lib
+)
+
+add_custom_command(TARGET SpaceInvaders POST_BUILD
+    COMMAND ${CMAKE_COMMAND} -E copy
+        "${CMAKE_SOURCE_DIR}/dependencias/glew/bin/Release/x64/glew32.dll"
+        "${CMAKE_RUNTIME_OUTPUT_DIRECTORY}"
+)
+
+add_custom_command(TARGET SpaceInvaders POST_BUILD
+    COMMAND ${CMAKE_COMMAND} -E copy
+        "${CMAKE_SOURCE_DIR}/dependencias/glfw/lib-mingw-w64/glfw3.dll"
+        "${CMAKE_RUNTIME_OUTPUT_DIRECTORY}"
+)
+
+add_custom_command(TARGET SpaceInvaders POST_BUILD
+    COMMAND ${CMAKE_COMMAND} -E copy_directory
+        "${CMAKE_SOURCE_DIR}/img"
+        "${CMAKE_RUNTIME_OUTPUT_DIRECTORY}/img"
+)
+
+add_custom_command(TARGET SpaceInvaders POST_BUILD
+    COMMAND ${CMAKE_COMMAND} -E copy_directory
+        "${CMAKE_SOURCE_DIR}/shaders"
+        "${CMAKE_RUNTIME_OUTPUT_DIRECTORY}/shaders"
+)

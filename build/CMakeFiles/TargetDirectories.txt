@@ -1,0 +1,3 @@
+C:/Users/Dell G3/Documents/CG/trabalho_final/space-invaders/build/CMakeFiles/SpaceInvaders.dir
+C:/Users/Dell G3/Documents/CG/trabalho_final/space-invaders/build/CMakeFiles/edit_cache.dir
+C:/Users/Dell G3/Documents/CG/trabalho_final/space-invaders/build/CMakeFiles/rebuild_cache.dir

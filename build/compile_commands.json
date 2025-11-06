@@ -1,0 +1,26 @@
+[
+{
+  "directory": "C:/Users/Dell G3/Documents/CG/trabalho_final/space-invaders/build",
+  "command": "C:\\msys64\\mingw64\\bin\\g++.exe  @CMakeFiles/SpaceInvaders.dir/includes_CXX.rsp -g -std=gnu++17 -o CMakeFiles\\SpaceInvaders.dir\\src\\Shader.cpp.obj -c \"C:\\Users\\Dell G3\\Documents\\CG\\trabalho_final\\space-invaders\\src\\Shader.cpp\"",
+  "file": "C:/Users/Dell G3/Documents/CG/trabalho_final/space-invaders/src/Shader.cpp",
+  "output": "CMakeFiles/SpaceInvaders.dir/src/Shader.cpp.obj"
+},
+{
+  "directory": "C:/Users/Dell G3/Documents/CG/trabalho_final/space-invaders/build",
+  "command": "C:\\msys64\\mingw64\\bin\\g++.exe  @CMakeFiles/SpaceInvaders.dir/includes_CXX.rsp -g -std=gnu++17 -o CMakeFiles\\SpaceInvaders.dir\\src\\SpriteRenderer.cpp.obj -c \"C:\\Users\\Dell G3\\Documents\\CG\\trabalho_final\\space-invaders\\src\\SpriteRenderer.cpp\"",
+  "file": "C:/Users/Dell G3/Documents/CG/trabalho_final/space-invaders/src/SpriteRenderer.cpp",
+  "output": "CMakeFiles/SpaceInvaders.dir/src/SpriteRenderer.cpp.obj"
+},
+{
+  "directory": "C:/Users/Dell G3/Documents/CG/trabalho_final/space-invaders/build",
+  "command": "C:\\msys64\\mingw64\\bin\\g++.exe  @CMakeFiles/SpaceInvaders.dir/includes_CXX.rsp -g -std=gnu++17 -o CMakeFiles\\SpaceInvaders.dir\\src\\Texture.cpp.obj -c \"C:\\Users\\Dell G3\\Documents\\CG\\trabalho_final\\space-invaders\\src\\Texture.cpp\"",
+  "file": "C:/Users/Dell G3/Documents/CG/trabalho_final/space-invaders/src/Texture.cpp",
+  "output": "CMakeFiles/SpaceInvaders.dir/src/Texture.cpp.obj"
+},
+{
+  "directory": "C:/Users/Dell G3/Documents/CG/trabalho_final/space-invaders/build",
+  "command": "C:\\msys64\\mingw64\\bin\\g++.exe  @CMakeFiles/SpaceInvaders.dir/includes_CXX.rsp -g -std=gnu++17 -o CMakeFiles\\SpaceInvaders.dir\\src\\main.cpp.obj -c \"C:\\Users\\Dell G3\\Documents\\CG\\trabalho_final\\space-invaders\\src\\main.cpp\"",
+  "file": "C:/Users/Dell G3/Documents/CG/trabalho_final/space-invaders/src/main.cpp",
+  "output": "CMakeFiles/SpaceInvaders.dir/src/main.cpp.obj"
+}
+]
