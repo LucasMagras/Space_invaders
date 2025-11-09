@@ -45,13 +45,13 @@ void SpriteRenderer::initRenderData() {
 void SpriteRenderer::DrawSprite(const Texture2D &texture, glm::vec2 position, glm::vec2 size, float rotate, glm::vec4 color) {
     shader.use();
     glm::mat4 model = glm::mat4(1.0f);
-    // translate
+    // translacao
     model = glm::translate(model, glm::vec3(position, 0.0f));
-    // center for rotation
+    // centro de rotacao
     model = glm::translate(model, glm::vec3(0.5f * size.x, 0.5f * size.y, 0.0f));
     model = glm::rotate(model, glm::radians(rotate), glm::vec3(0.0f, 0.0f, 1.0f));
     model = glm::translate(model, glm::vec3(-0.5f * size.x, -0.5f * size.y, 0.0f));
-    // scale
+    // escala
     model = glm::scale(model, glm::vec3(size, 1.0f));
 
     shader.setMat4("model", model);
