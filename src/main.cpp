@@ -41,6 +41,8 @@ struct PowerUp : public GameObject {
     float fallSpeed = 100.0f;
 };
 
+
+
 // estrutura das balas
 struct Bullet : public GameObject {
     glm::vec2 Velocity;
@@ -49,26 +51,34 @@ struct Bullet : public GameObject {
 };
 
 // função para configurar nível
-void setupLevel(int level, std::vector<GameObject> &invaders, GameObject &boss, bool &isBossLevel, Texture2D invaderTex, Texture2D earlyBossTex, Texture2D midBossTex, Texture2D finalBossTex, float &invaderSpeed, float &invaderShotTimer) {
+void setupLevel(int level, std::vector<GameObject> &invaders, Texture2D invaderTex, Texture2D earlyBossTex, Texture2D midBossTex, Texture2D finalBossTex, float &invaderSpeed, float &invaderShotTimer) {
     invaders.clear();
-    isBossLevel = (level == 4 || level == 7 || level == 10);
-    if (isBossLevel) {
-        boss.Position = glm::vec2(SCR_WIDTH / 2 - 50, 100);
-        boss.Size = glm::vec2(100, 80);
+    if (level == 4 || level == 7 || level == 10) {
+        // nível de chefe
+        GameObject boss;
+        boss.Position = glm::vec2(SCR_WIDTH / 2.0f - 30.0f, 100.0f);
+        boss.Size = glm::vec2(150.0f, 80.0f);
         if (level == 4) {
-            boss.lives = 1;
             boss.Texture = earlyBossTex;
+            boss.lives = 50; 
+            boss.damage = 1;  
         } else if (level == 7) {
-            boss.lives = 1;
             boss.Texture = midBossTex;
-        } else {
-            boss.lives = 1;
+            boss.lives = 100;  
+            boss.damage = 2;  
+        } else if (level == 10) {
             boss.Texture = finalBossTex;
+            boss.lives = 150; 
+            boss.damage = 3; 
         }
-        boss.Destroyed = false;
+        boss.isBoss = true;
+        invaders.push_back(boss);
+        invaderSpeed = 50.0f + (level - 1) * 10.0f;
+        invaderShotTimer = 1.0f - (level - 1) * 0.05f;
+        if (invaderShotTimer < 0.5f) invaderShotTimer = 0.5f;
     } else {
-        int numAliens = 5 + (level - 1) * 2; // nível 1: 5, nível 2: 7, ..., nível 9: 23
-        if (level == 9) numAliens = 24; // nível 9: 24
+        int numAliens = 5 + (level - 1) * 2; // nível 1: 5, nível 2: 7, ..., nível 7: 17
+        if (level == 4 || level == 7) numAliens += 5; // níveis extras (não aplicável aqui)
         int rows = (numAliens + 5) / 6; // calcula número de linhas
         int cols = 6;
         for (int r = 0; r < rows; r++)
@@ -80,10 +90,10 @@ void setupLevel(int level, std::vector<GameObject> &invaders, GameObject &boss, 
                 inv.lives = 3 + (level - 1) / 2; // aumenta a vida conforme o nível
                 invaders.push_back(inv);
             }
+        invaderSpeed = 50.0f + (level - 1) * 10.0f; // aumenta velocidade conforme nível
+        invaderShotTimer = 1.0f - (level - 1) * 0.05f; // diminui intervalo entre tiros conforme nível
+        if (invaderShotTimer < 0.5f) invaderShotTimer = 0.5f;
     }
-    invaderSpeed = 50.0f + (level - 1) * 10.0f; // aumenta velocidade conforme nível
-    invaderShotTimer = 1.0f - (level - 1) * 0.05f; // diminui intervalo entre tiros conforme nível
-    if (invaderShotTimer < 0.5f) invaderShotTimer = 0.5f;
 }
 
 // colisão AABB simples
@@ -144,14 +154,16 @@ int main() {
     Texture2D invaderTex = Texture2D::loadFromFile("img/invader.png");
     Texture2D bulletTex = Texture2D::loadFromFile("img/bullet.png");
 
-    // carrega texturas adicionais (power ups e chefes)
+    // carrega texturas dos bosses
+    Texture2D earlyBossTex = Texture2D::loadFromFile("img/early_boss.png");
+    Texture2D midBossTex = Texture2D::loadFromFile("img/mid_boss.png");
+    Texture2D finalBossTex = Texture2D::loadFromFile("img/final_boss.png");
+
+    // carrega texturas adicionais (power ups)
     Texture2D vidaTex = Texture2D::loadFromFile("img/vida.png");
     Texture2D escudoTex = Texture2D::loadFromFile("img/escudo.png");
     Texture2D espadaTex = Texture2D::loadFromFile("img/espada.png");
     Texture2D raioTex = Texture2D::loadFromFile("img/raio.png");
-    Texture2D earlyBossTex = Texture2D::loadFromFile("img/early_boss.png");
-    Texture2D midBossTex = Texture2D::loadFromFile("img/mid_boss.png");
-    Texture2D finalBossTex = Texture2D::loadFromFile("img/final_boss.png");
 
     // configuração do player
     GameObject player;
@@ -159,16 +171,14 @@ int main() {
     player.Size = glm::vec2(80.0f, 60.0f);
     player.Texture = playerTex;
     player.lives = 3;
+    int maxLives = 3;
 
     // variáveis de nível
     int currentLevel = 1;
     int maxLevel = 10;
-    bool isBossLevel = false;
-    GameObject boss;
 
     // configuração dos inimigos
     std::vector<GameObject> invaders;
-    std::vector<GameObject> smallInvaders; // inimigos menores do primeiro chefe
 
     // lista de balas
     std::vector<Bullet> bullets;
@@ -180,12 +190,10 @@ int main() {
     float bulletSpeed = 500.0f;
     float invaderSpeed = 50.0f;
     float invaderDir = 1.0f;
-    float bossDir = 1.0f;
-    float bossShotTimer = 0.0f;
     float lastShot = 0.0f;
     float invaderShotTimer = 0.0f;
 
-    setupLevel(currentLevel, invaders, boss, isBossLevel, invaderTex, earlyBossTex, midBossTex, finalBossTex, invaderSpeed, invaderShotTimer);
+    setupLevel(currentLevel, invaders, invaderTex, earlyBossTex, midBossTex, finalBossTex, invaderSpeed, invaderShotTimer);
     float shotCooldown = 0.4f; // tempo entre tiros do jogador
     int playerDamage = 1; // dano base do jogador
     bool hasShield = false;
@@ -199,6 +207,9 @@ int main() {
     bool permanentDamage = false;
     bool permanentSpeed = false;
     bool permanentFireRate = false;
+
+    // vidas máximas do jogador (considerando power up permanente)
+    maxLives = 3 + (permanentHealth ? 1 : 0);
 
     // efeitos temporários (coletáveis por power up durante a fase)
     bool temporaryDamage = false;
@@ -272,6 +283,9 @@ int main() {
         bool changeDir = false;
         for (auto &inv : invaders) {
             inv.Position.x += invaderDir * invaderSpeed * deltaTime;
+            // clamp x position to prevent going off screen
+            if (inv.Position.x < 0) inv.Position.x = 0;
+            if (inv.Position.x + inv.Size.x > SCR_WIDTH) inv.Position.x = SCR_WIDTH - inv.Size.x;
             if (inv.Position.x <= 0 || inv.Position.x + inv.Size.x >= SCR_WIDTH)
                 changeDir = true;
         }
@@ -292,6 +306,7 @@ int main() {
             b.Texture = bulletTex;
             b.Velocity = glm::vec2(0, 200.0f);
             b.FromPlayer = false;
+            b.damage = invaders[shooter].damage; // usar dano do invasor
             bullets.push_back(b);
             invaderShotTimer = 0.0f;
         }
@@ -320,15 +335,7 @@ int main() {
                         }
                     }
                 }
-                // colisão com boss
-                if (isBossLevel && checkCollision(b, boss) && !boss.Destroyed) {
-                    boss.lives -= b.damage;
-                    b.Destroyed = true;
-                    if (boss.lives <= 0) {
-                        boss.Destroyed = true;
-                        player.lives = 3; // recupera vida ao derrotar chefe
-                    }
-                }
+
             } else {
                 if (checkCollision(b, player) && !player.Destroyed) {
                     if (!hasShield) {
@@ -356,14 +363,7 @@ int main() {
             }
         }
 
-        // colisão jogador → boss
-        if (isBossLevel && checkCollision(player, boss) && !boss.Destroyed && !player.Destroyed) {
-            player.lives--;
-            if (player.lives <= 0) {
-                player.Destroyed = true;
-                gameState = GAME_OVER;
-            }
-        }
+
 
         // mover power ups
         for (auto &pu : powerUps) {
@@ -375,7 +375,7 @@ int main() {
             if (checkCollision(player, pu) && !pu.Destroyed) {
                 pu.Destroyed = true;
                 if (pu.type == HEALTH) {
-                    if (player.lives < 7) player.lives++;
+                    if (player.lives < maxLives) player.lives++;
                 } else if (pu.type == SHIELD) {
                     hasShield = true;
                 } else if (pu.type == DAMAGE) {
@@ -430,10 +430,7 @@ int main() {
                 if (!inv.Destroyed)
                     renderer.DrawSprite(inv.Texture, inv.Position, inv.Size);
 
-            // desenha boss se for nível de chefe
-            if (isBossLevel && !boss.Destroyed) {
-                renderer.DrawSprite(boss.Texture, boss.Position, boss.Size);
-            }
+
 
             for (auto &b : bullets)
                 renderer.DrawSprite(b.Texture, b.Position, b.Size);
@@ -477,25 +474,23 @@ int main() {
         glfwSwapBuffers(window);
 
         // verifica se o jogador venceu o nível
-        if (invaders.empty() && (!isBossLevel || boss.Destroyed)) {
+        if (invaders.empty()) {
             if (currentLevel < maxLevel) {
                 currentLevel++;
-                // vai para a tela de seleção de power up após nível 3, 6 e 9
-                if (currentLevel - 1 == 3 || currentLevel - 1 == 6 || currentLevel - 1 == 9) {
+                // vai para a tela de seleção de power up após nível 3 e 6
+                if (currentLevel - 1 == 3 || currentLevel - 1 == 6) {
                     gameState = POWER_UP_SELECT;
                 } else {
                     gameState = PLAYING;
                 }
                 // configura próximo nível
-                setupLevel(currentLevel, invaders, boss, isBossLevel, invaderTex, earlyBossTex, midBossTex, finalBossTex, invaderSpeed, invaderShotTimer);
+                setupLevel(currentLevel, invaders, invaderTex, earlyBossTex, midBossTex, finalBossTex, invaderSpeed, invaderShotTimer);
                 player.Position = glm::vec2(SCR_WIDTH / 2.0f - 40.0f, SCR_HEIGHT - 80.0f);
                 bullets.clear();
                 powerUps.clear();
-                smallInvaders.clear();
                 invaderDir = 1.0f;
                 lastShot = 0.0f;
                 invaderShotTimer = 0.0f;
-                bossShotTimer = 0.0f;
                 hasShield = false;
                 shieldTimer = 0.0f;
                 damageBoostTimer = 0.0f;
@@ -521,11 +516,9 @@ int main() {
                 player.Position = glm::vec2(SCR_WIDTH / 2.0f - 40.0f, SCR_HEIGHT - 80.0f);
 
                 currentLevel = 1;
-                isBossLevel = false;
-                boss.Destroyed = true;
 
                 invaders.clear();
-                setupLevel(currentLevel, invaders, boss, isBossLevel, invaderTex, earlyBossTex, midBossTex, finalBossTex, invaderSpeed, invaderShotTimer);
+                setupLevel(currentLevel, invaders, invaderTex, earlyBossTex, midBossTex, finalBossTex, invaderSpeed, invaderShotTimer);
 
                 bullets.clear();
                 powerUps.clear();
@@ -571,6 +564,7 @@ int main() {
                 PowerUpType selected = selectedPowerUps[0];
                 if (selected == HEALTH) {
                     permanentHealth = true;
+                    maxLives = 4;
                     player.lives += 1;
                 } else if (selected == SHIELD) {
                     shieldInventory++;
@@ -589,6 +583,7 @@ int main() {
                 PowerUpType selected = selectedPowerUps[1];
                 if (selected == HEALTH) {
                     permanentHealth = true;
+                    maxLives = 4;
                     player.lives += 1;
                 } else if (selected == SHIELD) {
                     shieldInventory++;
